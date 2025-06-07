@@ -61,7 +61,8 @@ class spn_scoreboard extends uvm_scoreboard;
           // Now check if decrypt output matches original plaintext
           if(spn_pkt.data_out === original_plaintext) begin
             `uvm_info(get_type_name(), "PASS: Encrypt-then-decrypt test succeeded!", UVM_LOW)
-          end else begin
+          end 
+          else begin
             `uvm_error(get_type_name(), 
                       $sformatf("Encrypt-then-decrypt failed! Original: 0x%4h, Result: 0x%4h", 
                       original_plaintext, spn_pkt.data_out))
@@ -70,6 +71,10 @@ class spn_scoreboard extends uvm_scoreboard;
           `uvm_warning(get_type_name(), 
                     $sformatf("Encrypt-decrypt sequence detected but input mismatch! Encrypt output: 0x%4h, Decrypt input: 0x%4h", 
                     encrypted_data, decrypt_input))
+                    `uvm_error(get_type_name(), 
+                      $sformatf("Encrypt-then-decrypt failed! Original: 0x%4h, Result: 0x%4h", 
+                      original_plaintext, spn_pkt.data_out))
+
         end // Added missing end
         encrypt_phase_done = 0;
       end      // Use reference model to compute expected output

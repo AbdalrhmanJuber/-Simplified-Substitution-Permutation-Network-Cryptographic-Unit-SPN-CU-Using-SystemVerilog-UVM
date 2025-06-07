@@ -1,3 +1,7 @@
+
+
+
+
 module tbench_top;
 
   //---------------------------------------
@@ -54,7 +58,7 @@ module tbench_top;
     uvm_top.set_report_verbosity_level(UVM_LOW);
     
     // Run comprehensive test for all valid signal states
-    run_test("test_all_valid_signal_states");
+    run_test("test_encrypt_then_decrypt_test");
   end
 
 endmodule
