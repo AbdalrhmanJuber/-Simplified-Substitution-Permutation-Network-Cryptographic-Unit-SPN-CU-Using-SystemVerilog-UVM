@@ -19,6 +19,9 @@ class spn_scoreboard extends uvm_scoreboard;
   
 
   virtual function void write(spn_seq_item pkt);
+    // Print transaction details when received in scoreboard
+    `uvm_info(get_type_name(), $sformatf("SCOREBOARD RECEIVED: opcode=%b, data_in=0x%h, skey=0x%h, data_out=0x%h, valid=%b", 
+                                       pkt.opcode, pkt.data_in, pkt.skey, pkt.data_out, pkt.valid), UVM_LOW)
     pkt.print();
     pkt_qu.push_back(pkt);
   endfunction : write
@@ -69,12 +72,10 @@ class spn_scoreboard extends uvm_scoreboard;
                     encrypted_data, decrypt_input))
         end // Added missing end
         encrypt_phase_done = 0;
-      end
-
-      // Use reference model to compute expected output
+      end      // Use reference model to compute expected output
       case(spn_pkt.opcode)
-        2'b00: begin  // No-op
-          expected_data = 16'h0000;  // No change to output
+        2'b00: begin  // No-op (passthrough)
+          expected_data = spn_pkt.data_in;  // Data should pass through unchanged
           expected_valid = 2'b00;    // Not valid output
         end
         2'b01: begin  // Encrypt
@@ -87,26 +88,36 @@ class spn_scoreboard extends uvm_scoreboard;
         end
         2'b11: begin  // Undefined
           expected_valid = 2'b11;    // Error condition
+          expected_data = 16'hXXXX;  // Don't care for undefined
         end
       endcase
-      
-      // Compare expected vs actual output
-      if(spn_pkt.valid !== expected_valid) begin
+        // Compare expected vs actual output - more detailed output
+      `uvm_info(get_type_name(), $sformatf("COMPARISON - Valid: expected=%b, actual=%b", 
+                                         expected_valid, spn_pkt.valid), UVM_LOW)
+      `uvm_info(get_type_name(), $sformatf("COMPARISON - Data: expected=0x%h, actual=0x%h", 
+                                         expected_data, spn_pkt.data_out), UVM_LOW)
+                                           if(spn_pkt.valid !== expected_valid) begin
         `uvm_error(get_type_name(), 
                   $sformatf("Valid signal mismatch! Expected: %b, Got: %b", 
                   expected_valid, spn_pkt.valid)) // Use valid instead of valid_out
       end
       
-      // Only check data if we're expecting a valid output
-      if(expected_valid inside {2'b01, 2'b10} && spn_pkt.data_out !== expected_data) begin
-        `uvm_error(get_type_name(), 
-                  $sformatf("Data mismatch! Expected: 0x%4h, Got: 0x%4h", 
-                  expected_data, spn_pkt.data_out))
+      // Check data output for all cases except undefined opcode
+      if(spn_pkt.opcode != 2'b11) begin
+        if(spn_pkt.data_out !== expected_data) begin
+          `uvm_error(get_type_name(), 
+                    $sformatf("Data mismatch! Opcode: %b, Expected: 0x%4h, Got: 0x%4h", 
+                    spn_pkt.opcode, expected_data, spn_pkt.data_out))
+        end else begin
+          `uvm_info(get_type_name(), 
+                   $sformatf("PASS! Opcode: %b, Expected data: 0x%4h, Got: 0x%4h", 
+                   spn_pkt.opcode, expected_data, spn_pkt.data_out), UVM_LOW)
+        end
       end else begin
+        // For undefined opcode, just report what we got
         `uvm_info(get_type_name(), 
-                 $sformatf("PASS! Opcode: %b, Expected data: 0x%4h, Got: 0x%4h", 
-                 spn_pkt.opcode, expected_data, spn_pkt.data_out), UVM_LOW)
-
+                 $sformatf("Undefined opcode result: data_out=0x%4h, valid=%b", 
+                 spn_pkt.data_out, spn_pkt.valid), UVM_LOW)
       end
     end
   endtask : run_phase

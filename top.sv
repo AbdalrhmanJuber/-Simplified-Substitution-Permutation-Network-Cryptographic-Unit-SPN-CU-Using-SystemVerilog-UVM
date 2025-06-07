@@ -46,17 +46,15 @@ module tbench_top;
     //enable wave dump
     $dumpfile("dump.vcd");
     $dumpvars;
-  end
-  
-  //---------------------------------------
+  end  //---------------------------------------
   //calling test
   //---------------------------------------
   initial begin
-    // Make sure to run test classes, not sequence classes
-    run_test("test_edge_key_values");  // This is the correct test class name
+    // Set verbosity level to show all messages
+    uvm_top.set_report_verbosity_level(UVM_LOW);
     
-    // The following line would cause the error you're seeing:
-    // run_test("edge_key_values_sequence");  // This is a sequence, not a test
+    // Run comprehensive test for all valid signal states
+    run_test("test_all_valid_signal_states");
   end
 
 endmodule
