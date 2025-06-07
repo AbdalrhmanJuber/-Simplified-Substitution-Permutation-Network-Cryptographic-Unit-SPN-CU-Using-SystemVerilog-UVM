@@ -96,12 +96,16 @@ class spn_scoreboard extends uvm_scoreboard;
           expected_data = 16'hXXXX;  // Don't care for undefined
         end
       endcase
+
+
         // Compare expected vs actual output - more detailed output
       `uvm_info(get_type_name(), $sformatf("COMPARISON - Valid: expected=%b, actual=%b", 
                                          expected_valid, spn_pkt.valid), UVM_LOW)
       `uvm_info(get_type_name(), $sformatf("COMPARISON - Data: expected=0x%h, actual=0x%h", 
                                          expected_data, spn_pkt.data_out), UVM_LOW)
-                                           if(spn_pkt.valid !== expected_valid) begin
+                                         
+
+       if(spn_pkt.valid !== expected_valid) begin
         `uvm_error(get_type_name(), 
                   $sformatf("Valid signal mismatch! Expected: %b, Got: %b", 
                   expected_valid, spn_pkt.valid)) // Use valid instead of valid_out

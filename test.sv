@@ -390,7 +390,6 @@ class test_sequential_all_states extends spn_base_test;
     seq_undefined = comprehensive_undefined_sequence::type_id::create("seq_undefined");
     seq_undefined.start(env.agent.sequencer);
 
-    
     `uvm_info(get_type_name(), "TEST COMPLETED: Sequential All Valid States Testing", UVM_NONE)
     phase.drop_objection(this);
   endtask : run_phase

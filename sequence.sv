@@ -194,20 +194,14 @@ class comprehensive_encrypt_sequence extends uvm_sequence#(spn_seq_item);
     `uvm_info(get_type_name(), "GENERATING: Encryption with zero data", UVM_LOW)
     `uvm_do_with(req, {req.opcode == 2'b01; req.data_in == 16'h0000; req.skey == 32'h12345678;})
     req.print();
-    #20;
-    
     // Test 2: Encryption with all 1's data
     `uvm_info(get_type_name(), "GENERATING: Encryption with all 1's data", UVM_LOW)
     `uvm_do_with(req, {req.opcode == 2'b01; req.data_in == 16'hFFFF; req.skey == 32'hABCDEF01;})
     req.print();
-    #20;
-    
     // Test 3: Encryption with random data
     `uvm_info(get_type_name(), "GENERATING: Encryption with random data", UVM_LOW)
     `uvm_do_with(req, {req.opcode == 2'b01;})
     req.print();
-    #20;
-    
     `uvm_info(get_type_name(), "===== ENCRYPTION STIMULUS COMPLETED =====", UVM_LOW)
   endtask
 endclass
@@ -229,20 +223,15 @@ class comprehensive_decrypt_sequence extends uvm_sequence#(spn_seq_item);
     `uvm_info(get_type_name(), "GENERATING: Decryption with zero data", UVM_LOW)
     `uvm_do_with(req, {req.opcode == 2'b10; req.data_in == 16'h0000; req.skey == 32'h12345678;})
     req.print();
-    #20;
     
     // Test 2: Decryption with all 1's data  
     `uvm_info(get_type_name(), "GENERATING: Decryption with all 1's data", UVM_LOW)
     `uvm_do_with(req, {req.opcode == 2'b10; req.data_in == 16'hFFFF; req.skey == 32'hABCDEF01;})
     req.print();
-    #20;
-    
     // Test 3: Decryption with random data
     `uvm_info(get_type_name(), "GENERATING: Decryption with random data", UVM_LOW)
     `uvm_do_with(req, {req.opcode == 2'b10;})
     req.print();
-    #20;
-    
     `uvm_info(get_type_name(), "===== DECRYPTION STIMULUS COMPLETED =====", UVM_LOW)
   endtask
 endclass
@@ -264,20 +253,14 @@ class comprehensive_undefined_sequence extends uvm_sequence#(spn_seq_item);
     `uvm_info(get_type_name(), "GENERATING: Undefined opcode with zero data", UVM_LOW)
     `uvm_do_with(req, {req.opcode == 2'b11; req.data_in == 16'h0000; req.skey == 32'h12345678;})
     req.print();
-    #20;
-    
     // Test 2: Undefined opcode with all 1's data
     `uvm_info(get_type_name(), "GENERATING: Undefined opcode with all 1's data", UVM_LOW)
     `uvm_do_with(req, {req.opcode == 2'b11; req.data_in == 16'hFFFF; req.skey == 32'hABCDEF01;})
     req.print();
-    #20;
-    
     // Test 3: Undefined opcode with random data
     `uvm_info(get_type_name(), "GENERATING: Undefined opcode with random data", UVM_LOW)
     `uvm_do_with(req, {req.opcode == 2'b11;})
     req.print();
-    #20;
-    
     `uvm_info(get_type_name(), "===== UNDEFINED OPCODE STIMULUS COMPLETED =====", UVM_LOW)
   endtask
 endclass

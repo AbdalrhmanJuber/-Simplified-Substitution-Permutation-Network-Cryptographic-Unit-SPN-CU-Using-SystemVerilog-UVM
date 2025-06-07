@@ -26,6 +26,8 @@ class spn_driver extends uvm_driver #(spn_seq_item);
       seq_item_port.item_done();
     end
   endtask : run_phase
+
+  
     virtual task drive();
     // First, ensure we start from idle state
     `DRIV_IF.opcode <= 0;
@@ -46,31 +48,11 @@ class spn_driver extends uvm_driver #(spn_seq_item);
     // Wait for DUT to process and respond
     @(posedge vif.DRIVER.clk);
     
-    // // Handle different opcodes differently
-    // if(req.opcode == 2'b00) begin
-    //   // For no-op, DUT responds immediately with valid=00
-    //   // Wait a couple of clocks for response to settle
-    //   repeat(2) @(posedge vif.DRIVER.clk);
-    // end else begin
-    //   // Wait for valid signal from DUT for other opcodes
-    //   while(vif.DRIVER.driver_cb.valid == 0) begin
-    //     @(posedge vif.DRIVER.clk);
-    //   end
-    // end
-    
-    // Sample the DUT response
     req.data_out = vif.DRIVER.driver_cb.data_out;
     req.valid = vif.DRIVER.driver_cb.valid;
     
     `uvm_info(get_type_name(), $sformatf("DUT RESPONSE: data_out=0x%h, valid=%b", 
                                         req.data_out, req.valid), UVM_LOW)
-    
-    // Return to idle state
-    `DRIV_IF.opcode <= 0;
-    `DRIV_IF.data_in <= 0;
-    `DRIV_IF.skey <= 0;
-    
-    // @(posedge vif.DRIVER.clk);
     
     `uvm_info(get_type_name(), "DRIVING COMPLETED", UVM_LOW)
   endtask : drive

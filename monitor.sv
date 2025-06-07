@@ -61,23 +61,9 @@ class spn_monitor extends uvm_monitor;
         
         // Wait one clock for DUT to process
         @(posedge vif.MONITOR.clk);
-        
-        // For no-op (opcode=0), DUT responds immediately with valid=00
-        // For other opcodes, wait for valid to become non-zero
-        if(trans_collected.opcode == 2'b00) begin
-          // No-op case: sample output immediately
+
           trans_collected.data_out = vif.monitor_cb.data_out;
           trans_collected.valid = vif.monitor_cb.valid;
-        end else begin
-          // Wait for DUT to process inputs and produce outputs (valid becomes non-zero)
-          while(vif.monitor_cb.valid == 0) begin
-            @(posedge vif.MONITOR.clk);
-          end
-          
-          // Capture output signals
-          trans_collected.data_out = vif.monitor_cb.data_out;
-          trans_collected.valid = vif.monitor_cb.valid;
-        end
         
         // Print output values
         `uvm_info(get_type_name(), $sformatf("MONITOR OUTPUTS: data_out=0x%h, valid=%b", 
