@@ -374,25 +374,22 @@ class test_sequential_all_states extends spn_base_test;
     `uvm_info(get_type_name(), "=== PHASE 1: Testing Valid=00 (No-op) ===", UVM_NONE)
     seq_noop = noop_opcode_sequence::type_id::create("seq_noop");
     seq_noop.start(env.agent.sequencer);
-    #100;
     
-    // Test 2: Encryption operations (Valid = 01)
-    `uvm_info(get_type_name(), "=== PHASE 2: Testing Valid=01 (Encryption) ===", UVM_NONE)
-    seq_encrypt = comprehensive_encrypt_sequence::type_id::create("seq_encrypt");
-    seq_encrypt.start(env.agent.sequencer);
-    #100;
-    
-    // Test 3: Decryption operations (Valid = 10)
+    // Test 2: Decryption operations (Valid = 10)
     `uvm_info(get_type_name(), "=== PHASE 3: Testing Valid=10 (Decryption) ===", UVM_NONE)
     seq_decrypt = comprehensive_decrypt_sequence::type_id::create("seq_decrypt");
     seq_decrypt.start(env.agent.sequencer);
-    #100;
+
+    // Test 3: Encryption operations (Valid = 01)
+    `uvm_info(get_type_name(), "=== PHASE 2: Testing Valid=01 (Encryption) ===", UVM_NONE)
+    seq_encrypt = comprehensive_encrypt_sequence::type_id::create("seq_encrypt");
+    seq_encrypt.start(env.agent.sequencer);
     
     // Test 4: Undefined operations (Valid = 11)
     `uvm_info(get_type_name(), "=== PHASE 4: Testing Valid=11 (Undefined) ===", UVM_NONE)
     seq_undefined = comprehensive_undefined_sequence::type_id::create("seq_undefined");
     seq_undefined.start(env.agent.sequencer);
-    #100;
+
     
     `uvm_info(get_type_name(), "TEST COMPLETED: Sequential All Valid States Testing", UVM_NONE)
     phase.drop_objection(this);

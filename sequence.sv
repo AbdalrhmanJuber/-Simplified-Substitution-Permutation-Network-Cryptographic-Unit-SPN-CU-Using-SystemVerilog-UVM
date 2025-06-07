@@ -76,8 +76,6 @@ class random_encrypt_sequence extends uvm_sequence#(spn_seq_item);
                                         req.opcode, req.data_in, req.skey, req.data_out, req.valid), UVM_LOW)
       req.print();
       
-      // Add delay between transactions
-      #20;
     end
   endtask
 endclass
